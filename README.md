@@ -1,4 +1,4 @@
-# Unofficial SuperParasites — AU / VST3 port (work in progress)
+# Unofficial SuperParasites — AU / VST3 port
 
 A plugin wrapper around the **SuperParasites** firmware DSP: Clouds, Parasites (Oliverb, Resonestor) and Beat Repeat / Spectral Clouds
 merged into one eight-mode module. This is the firmware that third-party modules such as Typhoon and Supercell run, so it can be compared
@@ -122,8 +122,8 @@ Switching Mode (to or from Spectral, Spectral clouds, Oliverb or Resonestor) or 
   qualities, with finite, bounded, non-silent output; Freeze keeps sounding after the input stops; switching mode and quality while running does
   not crash; extreme knob settings stay bounded (`engine_test`). The plugin sources compile against the JUCE 8.0.6 headers without warnings.
   Spectral clouds is silent by design when Position is at 0 (every band is muted).
-* **Not verified:** the macOS/AU build (until the GitHub run passes), loading in Logic on either Mac, MIDI behaviour in a real host,
-  and **how closely it sounds like a real Typhoon or Supercell**. Nobody has done an A/B against a module yet.
+* **Confirmed by the owner (13 Oct 2026):** the macOS build passes; it loads and runs in Logic on the M4 Mac mini and the Intel Mac with no crashes, MIDI worked as expected (general report), and he finds it sounds better than other Clouds clones he owns, including his hardware Typhoon. Output Level 0.2.0: "so much better" (17 Oct).
+* **Not verified:** **how closely it sounds like a real Typhoon or Supercell**. Nobody has done an A/B against a module yet.
 * The UI is a basic custom panel. It is functional rather than polished.
 
 ## Verified and not verified
