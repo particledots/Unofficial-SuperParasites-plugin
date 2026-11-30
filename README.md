@@ -1,9 +1,36 @@
-# Unofficial SuperParasites — AU / VST3 port
+# Monas Granum (was Unofficial SuperParasites) — AU / VST3 port
 
 A plugin wrapper around the **SuperParasites** firmware DSP: Clouds, Parasites (Oliverb, Resonestor) and Beat Repeat / Spectral Clouds
 merged into one eight-mode module. This is the firmware that third-party modules such as Typhoon and Supercell run, so it can be compared
 against those. Not a Mutable Instruments product, and not made by or endorsed by any of the module makers.
 Don't contact Emilie Gillet or Mutable Instruments about it.
+
+## New look and new name: Monas Granum (version 0.6.0)
+The plug-in is now called **Monas Granum** ("particledots: Monas Granum" in Logic). Version 0.6.0 changes the look and the displayed name only:
+the sound, the 18 controls (ids, order, ranges, defaults, menu lists) and the saved-project format are exactly as in 0.5.0. The plug-in code (`SPar`),
+the manufacturer code (`Ptdt`) and the AU type (`aumf`, a MIDI-controlled effect) are unchanged, so saved projects find the plug-in under its new name.
+**Delete the old "Unofficial SuperParasites" files by hand** (`Unofficial SuperParasites.component` in `~/Library/Audio/Plug-Ins/Components/` and `.vst3` in `~/Library/Audio/Plug-Ins/VST3/`):
+the installer only replaces same-named copies, so with both installed Logic lists both. The Extended, HD and Layers plug-ins are not changed and keep their names for now.
+
+The panel is in the "gold sections" look of the Anamnesis plug-in (916 x 610 units, no zoom menu): black, gold hairline frames, cream knob caps in gold range arcs,
+blue lamps as the only colour (a lit lamp means "on" or "chosen"), the title in Marcellus between two ornament lines.
+* **Recording buffer** (the live picture with the Position marker and the Size band, as in 0.5.0).
+* **Playback**: Position, Size, Density, Texture. **Pitch**: Pitch, Pitch Snap, Pitch Follows MIDI. **Blend, four roles**: Dry/Wet, Stereo Spread, Feedback, Reverb
+  (the module has one BLEND knob with four roles; here each role has its own knob). **Output**: Output Level, Limiter.
+* **Perform**: Freeze, Capture, Reverse, Gate. **Mode**: the eight modes. **Quality**: the four qualities.
+* **What the knobs do**: the note about the selected mode (the same words as before).
+* Gold flow lines: Position and Size run up to their marker and band on the recording picture (they stop short in modes that have none, and hop over each other when they must cross);
+  Pitch Snap is bracketed to Pitch; Output Level runs to Limiter.
+
+**Checks** (`check/Check.cpp`, program `MonasGranumCheck`, run on every push by the workflow on a Linux runner; new in 0.6.0): the control list is identical to 0.5.0 (golden file
+`check/golden/layout-0.5.0.txt`, written from the unchanged 0.5.0 processor code); a project saved by 0.5.0 loads with every control as saved, also one from before Pitch Snap and one from before
+Output Level / Limiter; every control is on the panel and live; clicks reach every list, switch and button; every text fits its place (measured) and each of the eight mode notes fits its frame;
+the title fits its area in the drawn pixels at 75, 100, 150 and 200%; nothing is drawn outside the frames; the footer is drawn to its last letter; the 30-times-a-second update is lighter than
+drawing the whole panel (the fixed artwork is a stored picture; only the picture, the moving line ends, the value texts and the note are redrawn). The workflow also checks the AU identity
+(type `aumf`, subtype `SPar`, manufacturer `Ptdt`, name "particledots: Monas Granum"). Pictures of the panel are written to the `panel-pictures` branch.
+**Not verified:** how the panel looks and handles in Logic (on either Mac): it has only been built and checked on GitHub. The live recording picture with real audio is not exercised by the
+panel check (it draws a made-up picture; the audio and the picture's placement are tested by `engine_test` and `waveform_test` on the Mac job).
+Behaviour kept from before: the Pitch readout at the knob's centre shows 0.1 (the module's pitch curve is not exactly 0 there).
 
 ## Waveform display with a Position marker (version 0.5.0)
 A new panel at the top of the window draws the **recording buffer** (loudest peak per column, oldest on the left, "now" on the right) and a **marker at the Position setting**:
