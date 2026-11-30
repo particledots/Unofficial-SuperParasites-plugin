@@ -28,7 +28,7 @@ Output Level / Limiter; every control is on the panel and live; clicks reach eve
 the title fits its area in the drawn pixels at 75, 100, 150 and 200%; nothing is drawn outside the frames; the footer is drawn to its last letter; the 30-times-a-second update is lighter than
 drawing the whole panel (the fixed artwork is a stored picture; only the picture, the moving line ends, the value texts and the note are redrawn). The workflow also checks the AU identity
 (type `aumf`, subtype `SPar`, manufacturer `Ptdt`, name "particledots: Monas Granum"). Pictures of the panel are written to the `panel-pictures` branch.
-**Confirmed by Bryn, 30 Nov 2026:** he installed 0.6.0 and reported that everything works and that it shows up under the new name (Monas Granum) in Logic's plug-in folder. He did not say which Mac, and did not report on old projects, the sound, or the Pitch readout. The live recording picture with real audio was not separately reported.
+**Confirmed by Bryn, 30 Nov 2026:** he installed 0.6.0 and reported that everything works and that it shows up under the new name (Monas Granum) in Logic's plug-in folder. He confirmed this on both Macs (M4 Mac mini and Intel Mac). He did not report on old projects, the sound, or the Pitch readout. The live recording picture with real audio was not separately reported.
 panel check (it draws a made-up picture; the audio and the picture's placement are tested by `engine_test` and `waveform_test` on the Mac job).
 Behaviour kept from before: the Pitch readout at the knob's centre shows 0.1 (the module's pitch curve is not exactly 0 there).
 
